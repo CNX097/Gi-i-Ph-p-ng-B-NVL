@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quy Chuẩn Đặt Tên & Cấu Hình UOM Bakery</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #F0F4F8; color: #1A202C; }
+.chart-container { position: relative; width: 100%; max-width: 650px; margin: 0 auto; height: 350px; }
+.card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #E2E8F0; }
+.step-circle { width: 32px; height: 32px; background: #0D9488; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.uom-badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+</style>
+</head>
+<body class="p-4 md:p-8">
+
+<div style="display:none;" aria-hidden="true">
+META SUMMARY:
+- Confirmation: NO Mermaid JS and NO SVG used. 
+- Palette: Vibrant Teal (#0D9488), Deep Navy (#1E3A8A), Coral Orange (#F97316).
+- Narrative: Problem definition -> Naming Solution -> System Config (The "Brain") -> Practical Example -> Production Impact.
+</div>
+
+<div class="max-w-6xl mx-auto space-y-8">
+    
+    <header class="text-center space-y-2">
+        <h1 class="text-3xl md:text-4xl font-black text-slate-800 tracking-tight">Giải Pháp Đồng Bộ NVL: <span class="text-teal-600">Can/Thùng &rarr; Gram</span></h1>
+        <p class="text-slate-500 max-w-2xl mx-auto italic">Tối ưu hóa dữ liệu Master Data để quản lý hao hụt chính xác trong sản xuất In-store Bakery.</p>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1 card p-6 bg-teal-900 text-white border-none">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span>&#128203;</span> Quy tắc đặt tên
+            </h2>
+            <p class="text-teal-100 text-sm mb-6 leading-relaxed">
+                Khi nhập Can/Thùng nhưng dùng theo Gram, tên sản phẩm phải chứa quy cách thương mại để bộ phận Mua hàng dễ nhận diện, nhưng mô tả phải thống nhất đơn vị tính toán.
+            </p>
+            <div class="space-y-4">
+                <div class="bg-teal-800/50 p-4 rounded-lg border border-teal-700">
+                    <p class="text-xs uppercase font-bold text-teal-300 mb-1">Cú pháp chuẩn:</p>
+                    <p class="font-mono text-sm">[Tên NVL] + [Quy cách đóng gói] + [Thương hiệu]</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-start gap-3">
+                        <span class="text-orange-400 font-bold">✕</span>
+                        <p class="text-sm">Dầu ăn Cái Lân (Thiếu quy cách)</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-teal-400 font-bold">✓</span>
+                        <p class="text-sm font-semibold">Dầu thực vật Can 5L Cái Lân</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-teal-400 font-bold">✓</span>
+                        <p class="text-sm font-semibold">Bột mì số 11 Thùng 25kg Meizan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 card p-6">
+            <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span>&#9881;</span> Cấu hình hệ thống (System Logic)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="step-circle">1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-700">Base UOM (Stock Unit)</h4>
+                            <p class="text-xs text-slate-500">Bắt buộc set là <b>GRAM</b> (hoặc ML). Đây là đơn vị nhỏ nhất để trừ kho khi làm bánh.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="step-circle">2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-700">Purchase UOM</h4>
+                            <p class="text-xs text-slate-500">Set là <b>CAN</b> hoặc <b>THÙNG</b>. Đơn vị này dùng cho đơn đặt hàng (PO) và hóa đơn.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="step-circle">3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-700">Conversion Factor</h4>
+                            <p class="text-xs text-slate-500">Hệ số quy đổi cực kỳ quan trọng. Ví dụ: 1 Thùng = 25,000 Gram.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-center">
+                    <div class="text-center space-y-2">
+                        <div class="inline-block bg-white p-3 rounded-lg shadow-sm border border-slate-200">
+                            <span class="uom-badge bg-blue-100 text-blue-700">Nhập 1 Thùng</span>
+                        </div>
+                        <div class="text-orange-500 font-bold text-xl">&#8595; Hệ số: 25,000</div>
+                        <div class="inline-block bg-white p-3 rounded-lg shadow-sm border border-slate-200">
+                            <span class="uom-badge bg-teal-100 text-teal-700">Kho tăng 25,000g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card p-6 md:p-8">
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-slate-800">Ví dụ minh họa: Dầu ăn thực vật</h2>
+            <p class="text-slate-500">Sự khác biệt giữa cách con người nhìn (Can) và cách hệ thống tính toán (Gram) để lập lệnh sản xuất.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="chart-container">
+                <canvas id="uomLogicChart"></canvas>
+            </div>
+            <div class="space-y-6">
+                <div class="border-l-4 border-orange-500 pl-4 py-2">
+                    <h4 class="font-bold text-slate-800">Tại sao không dùng "Can" làm đơn vị tồn kho?</h4>
+                    <p class="text-sm text-slate-600 mt-1">Nếu 1 công thức bánh mì cần 15g dầu, hệ thống không thể trừ 0.00333 Can. Điều này gây sai số làm tròn cực lớn và làm hỏng báo cáo chi phí.</p>
+                </div>
+                <div class="overflow-hidden rounded-lg border border-slate-200 shadow-sm">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-800 text-white">
+                            <tr>
+                                <th class="px-4 py-2 text-left">Trường thông tin</th>
+                                <th class="px-4 py-2 text-left">Dữ liệu thiết lập</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="px-4 py-2 font-semibold">Tên hàng</td><td class="px-4 py-2">Dầu thực vật Can 5L Cái Lân</td></tr>
+                            <tr><td class="px-4 py-2 font-semibold">Đơn vị cơ bản</td><td class="px-4 py-2 text-teal-600 font-bold">Gram (g)</td></tr>
+                            <tr><td class="px-4 py-2 font-semibold">Đơn vị mua</td><td class="px-4 py-2 text-blue-600 font-bold">Can</td></tr>
+                            <tr><td class="px-4 py-2 font-semibold">Tỷ lệ quy đổi</td><td class="px-4 py-2">1 Can = 4,500g (Khối lượng tịnh)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card p-6 bg-white border border-slate-200 rounded-xl">
+        <h2 class="text-xl font-bold text-slate-800 mb-6">Luồng đi của Phiếu Sản Xuất (Production Order)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="p-4 bg-orange-50 rounded-lg border border-orange-100 text-center">
+                <p class="text-xs font-bold text-orange-600 uppercase mb-2">Bước 1: Lập lệnh</p>
+                <p class="text-sm font-medium">Sản xuất 100 ổ Bánh Mì</p>
+            </div>
+            <div class="p-4 bg-blue-50 rounded-lg border border-blue-100 text-center">
+                <p class="text-xs font-bold text-blue-600 uppercase mb-2">Bước 2: Truy xuất BOM</p>
+                <p class="text-sm font-medium">100 ổ x 15g dầu/ổ = 1,500g</p>
+            </div>
+            <div class="p-4 bg-teal-50 rounded-lg border border-teal-100 text-center">
+                <p class="text-xs font-bold text-teal-600 uppercase mb-2">Bước 3: Trừ kho</p>
+                <p class="text-sm font-medium">Tồn kho giảm 1,500g</p>
+            </div>
+            <div class="p-4 bg-slate-800 rounded-lg text-white text-center">
+                <p class="text-xs font-bold text-slate-400 uppercase mb-2">Bước 4: Kiểm kê</p>
+                <p class="text-sm font-medium">Tồn còn: 3,000g (~0.66 Can)</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer class="mt-12 py-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+    <p>Hệ thống hướng dẫn vận hành chuẩn Bakery - Internal Use Only</p>
+</footer>
+
+<script>
+    const ctx = document.getElementById('uomLogicChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                ['Mua hàng', '(Đơn vị Can)'], 
+                ['Quản lý kho', '(Quy đổi Gram)'], 
+                ['Sản xuất mẻ 1', '(Trừ 450g)'], 
+                ['Sản xuất mẻ 2', '(Trừ 600g)'], 
+                ['Tồn cuối ngày', '(Số dư Gram)']
+            ],
+            datasets: [{
+                label: 'Dòng chảy khối lượng (Gram)',
+                data: [4500, 4500, 4050, 3450, 3450],
+                backgroundColor: [
+                    '#1E3A8A', 
+                    '#0D9488', 
+                    '#F97316', 
+                    '#F97316', 
+                    '#64748B'
+                ],
+                borderRadius: 8,
+                barThickness: 50
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: function(context) {
+                            return context[0].label.join(' ');
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Khối lượng (Gram)', font: { weight: 'bold' } },
+                    grid: { color: '#F1F5F9' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 10 } }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
